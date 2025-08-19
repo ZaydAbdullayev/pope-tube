@@ -399,27 +399,24 @@ const Navigation = () => {
           onMouseEnter={(e) => {
             e.currentTarget.style.textShadow = `0 0 12px ${colors.accent.highlight}, 0 0 20px ${colors.accent.primary}`;
             e.currentTarget.style.color = colors.text.highlight;
-            e.currentTarget.style.transform = 'scale(1.05)';
+            e.currentTarget.style.transform = "scale(1.05)";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.textShadow = `0 0 8px ${colors.accent.primary}, 0 0 15px rgba(139, 0, 0, 0.5)`;
             e.currentTarget.style.color = colors.text.primary;
-            e.currentTarget.style.transform = 'scale(1)';
+            e.currentTarget.style.transform = "scale(1)";
           }}
         >
           <VideoLibraryIcon
             style={{
               color: colors.text.primary,
-              fontSize: isMobile ? '20px' : '24px',
+              fontSize: isMobile ? "20px" : "24px",
               filter: `drop-shadow(0 0 2px ${colors.accent.primary})`,
             }}
           />
           POPE TUBE
         </NavLink>
-        <div
-          style={searchContainerStyle}
-          id="search-container"
-        >
+        <div style={searchContainerStyle} id="search-container">
           <input
             type="text"
             placeholder="Search the crypt for souls..."
@@ -428,24 +425,30 @@ const Navigation = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             onFocus={(e) => {
               e.target.style.color = colors.text.highlight;
-              document.querySelector('#search-container').style.boxShadow = `inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px ${colors.accent.primary}`;
-              document.querySelector('#search-container').style.borderColor = colors.accent.primary;
+              document.querySelector(
+                "#search-container"
+              ).style.boxShadow = `inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px ${colors.accent.primary}`;
+              document.querySelector("#search-container").style.borderColor =
+                colors.accent.primary;
             }}
             onBlur={(e) => {
               e.target.style.color = colors.text.primary;
-              document.querySelector('#search-container').style.boxShadow = `inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 5px ${colors.accent.secondary}`;
-              document.querySelector('#search-container').style.borderColor = colors.accent.secondary;
+              document.querySelector(
+                "#search-container"
+              ).style.boxShadow = `inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 5px ${colors.accent.secondary}`;
+              document.querySelector("#search-container").style.borderColor =
+                colors.accent.secondary;
             }}
           />
           <SearchIcon
             style={searchIconStyle}
             onMouseEnter={(e) => {
               e.currentTarget.style.color = colors.accent.primary;
-              e.currentTarget.style.transform = 'scale(1.1)';
+              e.currentTarget.style.transform = "scale(1.1)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.color = colors.text.secondary;
-              e.currentTarget.style.transform = 'scale(1)';
+              e.currentTarget.style.transform = "scale(1)";
             }}
           />
           {filteredVideos.length > 0 && (
@@ -454,24 +457,30 @@ const Navigation = () => {
                 <NavLink
                   to={`/video/${video.id}`}
                   key={video.id}
-                  style={{ textDecoration: 'none' }}
-                  onClick={() => setSearchQuery('')}
+                  style={{ textDecoration: "none" }}
+                  onClick={() => setSearchQuery("")}
                 >
                   <div
                     style={searchResultItemStyle}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = colors.background.tertiary;
+                      e.currentTarget.style.backgroundColor =
+                        colors.background.tertiary;
                       e.currentTarget.style.textShadow = `0 0 5px ${colors.accent.primary}`;
                       e.currentTarget.style.borderColor = colors.accent.primary;
-                      e.currentTarget.querySelector('img').style.borderColor = colors.accent.primary;
-                      e.currentTarget.querySelector('img').style.boxShadow = `0 0 8px ${colors.accent.secondary}`;
+                      e.currentTarget.querySelector("img").style.borderColor =
+                        colors.accent.primary;
+                      e.currentTarget.querySelector(
+                        "img"
+                      ).style.boxShadow = `0 0 8px ${colors.accent.secondary}`;
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                      e.currentTarget.style.textShadow = 'none';
+                      e.currentTarget.style.backgroundColor = "transparent";
+                      e.currentTarget.style.textShadow = "none";
                       e.currentTarget.style.borderColor = colors.border.primary;
-                      e.currentTarget.querySelector('img').style.borderColor = colors.border.primary;
-                      e.currentTarget.querySelector('img').style.boxShadow = '0 0 8px rgba(0, 0, 0, 0.6)';
+                      e.currentTarget.querySelector("img").style.borderColor =
+                        colors.border.primary;
+                      e.currentTarget.querySelector("img").style.boxShadow =
+                        "0 0 8px rgba(0, 0, 0, 0.6)";
                     }}
                   >
                     <img
@@ -479,12 +488,14 @@ const Navigation = () => {
                       alt={video.snippet.title}
                       style={thumbnailStyle}
                       onError={(e) => {
-                        e.target.src = 'https://i.ytimg.com/vi/default.jpg';
+                        e.target.src = "https://i.ytimg.com/vi/default.jpg";
                       }}
                     />
                     <div style={resultTextStyle}>
                       <div style={resultTitleStyle}>{video.snippet.title}</div>
-                      <div style={resultChannelStyle}>{video.snippet.channelTitle}</div>
+                      <div style={resultChannelStyle}>
+                        {video.snippet.channelTitle}
+                      </div>
                     </div>
                   </div>
                 </NavLink>
@@ -497,22 +508,22 @@ const Navigation = () => {
           style={({ isActive }) =>
             isActive
               ? {
-                ...profileLinkStyle,
-                boxShadow: `0 0 12px ${colors.accent.primary}`,
-                backgroundColor: colors.background.secondary,
-                transform: 'scale(1.1)',
-              }
+                  ...profileLinkStyle,
+                  boxShadow: `0 0 12px ${colors.accent.primary}`,
+                  backgroundColor: colors.background.secondary,
+                  transform: "scale(1.1)",
+                }
               : profileLinkStyle
           }
           onMouseEnter={(e) => {
             e.currentTarget.style.boxShadow = `0 0 12px ${colors.accent.primary}`;
             e.currentTarget.style.backgroundColor = colors.background.secondary;
-            e.currentTarget.style.transform = 'scale(1.1)';
+            e.currentTarget.style.transform = "scale(1.1)";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.boxShadow = 'none';
-            e.currentTarget.style.backgroundColor = 'transparent';
-            e.currentTarget.style.transform = 'scale(1)';
+            e.currentTarget.style.boxShadow = "none";
+            e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.transform = "scale(1)";
           }}
         >
           {/* <AccountCircleIcon
@@ -532,46 +543,51 @@ const Navigation = () => {
             onMouseEnter={(e) => {
               e.currentTarget.style.textShadow = `0 0 12px ${colors.accent.highlight}, 0 0 20px ${colors.accent.primary}`;
               e.currentTarget.style.color = colors.text.highlight;
-              e.currentTarget.style.transform = 'scale(1.05)';
+              e.currentTarget.style.transform = "scale(1.05)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.textShadow = `0 0 8px ${colors.accent.primary}, 0 0 15px rgba(139, 0, 0, 0.5)`;
               e.currentTarget.style.color = colors.text.primary;
-              e.currentTarget.style.transform = 'scale(1)';
+              e.currentTarget.style.transform = "scale(1)";
             }}
           >
             <VideoLibraryIcon
               style={{
                 color: colors.text.primary,
-                fontSize: '24px',
+                fontSize: "24px",
                 filter: `drop-shadow(0 0 2px ${colors.accent.primary})`,
               }}
             />
-CHOOSE          </div>
+            CHOOSE{" "}
+          </div>
         )}
         <ul style={navLinksStyle}>
           {links.map((link) => (
-            <li key={link.name} style={{ position: 'relative' }}>
+            <li key={link.name} style={{ position: "relative" }}>
               {!isMobile && (
                 <div
                   style={{
                     ...linkDecorationStyle,
                     transform:
-                      hoveredLink === link.name.toLowerCase() || window.location.pathname === link.to
-                        ? 'scaleY(1)'
-                        : 'scaleY(0)',
+                      hoveredLink === link.name.toLowerCase() ||
+                      window.location.pathname === link.to
+                        ? "scaleY(1)"
+                        : "scaleY(0)",
                   }}
                 />
               )}
               <NavLink
                 to={link.to}
-                style={({ isActive }) => getLinkStyle(isActive, link.name.toLowerCase())}
+                style={({ isActive }) =>
+                  getLinkStyle(isActive, link.name.toLowerCase())
+                }
                 onMouseEnter={() => setHoveredLink(link.name.toLowerCase())}
                 onMouseLeave={() => setHoveredLink(null)}
               >
                 {React.cloneElement(link.icon, {
                   style: getIconStyle(
-                    hoveredLink === link.name.toLowerCase() || window.location.pathname === link.to
+                    hoveredLink === link.name.toLowerCase() ||
+                      window.location.pathname === link.to
                   ),
                 })}
                 {!isMobile && <span>{link.name}</span>}
@@ -580,14 +596,14 @@ CHOOSE          </div>
           ))}
         </ul>
         <a
-          href="https://x.com/popetube_sol"
+          href="https://x.com/poptube_heaven"
           target="_blank"
           rel="noopener noreferrer"
-          style={hoveredLink === 'follow-us' ? hoverLinkStyle : linkStyle}
-          onMouseEnter={() => setHoveredLink('follow-us')}
+          style={hoveredLink === "follow-us" ? hoverLinkStyle : linkStyle}
+          onMouseEnter={() => setHoveredLink("follow-us")}
           onMouseLeave={() => setHoveredLink(null)}
         >
-          <XIcon style={getIconStyle(hoveredLink === 'follow-us')} />
+          <XIcon style={getIconStyle(hoveredLink === "follow-us")} />
           {!isMobile && <span>Follow Our Darkness</span>}
         </a>
       </nav>
